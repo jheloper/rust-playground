@@ -1,7 +1,9 @@
 use std::collections::HashMap;
 
-pub fn example_collection() {
+#[allow(clippy::useless_vec, clippy::vec_init_then_push)] // Vec 생성/추가 방법 자체를 시연하는 예제
+fn main() {
     let vector1: Vec<i32> = Vec::new();
+    println!("vector1 is {:?}", vector1);
     // vec! 매크로를 사용하여 초기값을 가진 벡터 생성
     let vector2 = vec![1, 2, 3, 4, 5];
 
@@ -29,8 +31,10 @@ pub fn example_collection() {
     // println!("vector hundred element is {}", does_not_exist1);
     println!("vector hundred element is {:?}", does_not_exist2);
 
-    // 벡터의 push 메서드를 통해 요소를 추가할 때 벡터 전체의 복사가 발생하는데,
-    // 빌림 규칙에 따라 다른 참조자가 존재하면 컴파일 타임 에러 발생.
+    // push로 요소를 추가할 때 용량이 부족하면 벡터가 새 메모리로 재할당될 수 있음.
+    // 그러면 기존 요소를 가리키던 참조자가 무효가 되므로, 불변 참조자가 살아있는 동안
+    // push(가변 빌림)를 시도하면 빌림 규칙에 따라 컴파일 타임 에러 발생.
+    #[allow(unused_mut)] // 아래 push 주석을 풀어 에러를 재현할 때 mut가 필요
     let mut vector4 = vec![1, 2, 3, 4, 5];
     let first = &vector4[0];
     // vector4.push(6);
@@ -56,7 +60,8 @@ pub fn example_collection() {
     ];
     println!("enums in a vector: {:?}", row);
 
-    let mut string1 = String::new();
+    let string1 = String::new();
+    println!("string1 is empty: {}", string1.is_empty());
 
     let data = "initial contents";
     let string2 = data.to_string();
@@ -165,6 +170,7 @@ pub fn example_collection() {
 }
 
 #[derive(Debug)]
+#[allow(dead_code)] // 학습용 예제: 필드를 {:?} 출력으로만 사용
 enum SpreadsheetCell {
     Int(i32),
     Float(f64),

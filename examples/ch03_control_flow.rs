@@ -1,4 +1,4 @@
-pub fn example_control_flow() {
+fn main() {
     let if_number = 5;
 
     if if_number < 1 {

@@ -3,7 +3,7 @@ use std::io;
 use std::io::ErrorKind;
 use std::io::Read;
 
-pub fn example_error() {
+fn main() {
     // panic! 매크로 사용
     // panic!("crash and burn!");
 
@@ -13,7 +13,7 @@ pub fn example_error() {
 
     // File::open 함수는 Result 열거형 반환
     let f = File::open("hello.txt");
-    let f = match f {
+    let _f = match f {
         Ok(file) => file,
         Err(ref error) if error.kind() == ErrorKind::NotFound => match File::create("hello.txt") {
             Ok(fc) => fc,
@@ -38,13 +38,15 @@ pub fn example_error() {
     // let f3 = File::open("hello.txt")?;
 
     // 값의 유효성을 검증하여 유효하지 않은 경우 panic! 발생
-    let guess1 = Guess::new(101);
-    // println!("guess1 is {}", guess1.value());
-    
     let guess2 = Guess::new(90);
     println!("guess2 is {}", guess2.value());
+
+    // 아래 코드는 범위를 벗어난 값이므로 panic 발생. 주석을 풀어 확인.
+    // let guess1 = Guess::new(101);
+    // println!("guess1 is {}", guess1.value());
 }
 
+#[allow(clippy::question_mark)] // ? 연산자 이전의 match 방식. 아래 read_username_from_file2 와 비교
 fn read_username_from_file() -> Result<String, io::Error> {
     let f = File::open("hello.txt");
 
@@ -79,7 +81,7 @@ pub struct Guess {
 
 impl Guess {
     pub fn new(value: u32) -> Guess {
-        if value < 1 || value > 100 {
+        if !(1..=100).contains(&value) {
             panic!("Guess value must be between 1 and 100, got {}.", value);
         }
 
@@ -88,5 +90,22 @@ impl Guess {
 
     pub fn value(&self) -> u32 {
         self.value
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn guess_accepts_value_in_range() {
+        assert_eq!(Guess::new(90).value(), 90);
+    }
+
+    // panic이 나야 통과하는 테스트
+    #[test]
+    #[should_panic(expected = "between 1 and 100")]
+    fn guess_rejects_out_of_range() {
+        Guess::new(101);
     }
 }

@@ -20,7 +20,7 @@ impl Rectangle {
     }
 }
 
-pub fn example_method() {
+fn main() {
     let rect1 = Rectangle {
         length: 50,
         width: 30,
@@ -46,4 +46,28 @@ pub fn example_method() {
         "The area of the square is {} square pixels.",
         square.calculate_area()
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn larger_can_hold_smaller() {
+        let larger = Rectangle {
+            length: 50,
+            width: 30,
+        };
+        let smaller = Rectangle {
+            length: 40,
+            width: 20,
+        };
+        assert!(larger.can_hold(&smaller));
+        assert!(!smaller.can_hold(&larger));
+    }
+
+    #[test]
+    fn square_has_equal_sides() {
+        assert_eq!(Rectangle::square(30).calculate_area(), 900);
+    }
 }

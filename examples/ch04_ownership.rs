@@ -1,4 +1,4 @@
-pub fn example_ownership() {
+fn main() {
     // 소유권 예제 코드.
 
     // Rust의 문자열 리터럴 값은 불변.
@@ -8,7 +8,8 @@ pub fn example_ownership() {
     example_string.push_str(", world!");
     println!("example String value is: {}", example_string);
 
-    // 아래의 경우 리터럴의 깊은 복사본이 만들어지기 때문에 정상적으로 출력 가능.
+    // i32 같은 타입은 Copy 트레잇을 구현하므로 대입 시 이동이 아니라 비트 단위 복사가 일어남.
+    // (스택에 있어서가 아니라, 힙 자원을 소유하지 않아 복사해도 안전하기 때문.)
     let x = 5;
     let y = x;
     println!("This value of x is: {}, y is: {}", x, y);
@@ -52,6 +53,7 @@ fn makes_copy(some_integer: i32) {
     println!("{}", some_integer);
 }
 
+#[allow(clippy::let_and_return)] // 변수에 담았다가 반환하며 소유권 이동을 보여 주기 위함
 fn gives_ownership() -> String {
     let some_string = String::from("hello");
     some_string

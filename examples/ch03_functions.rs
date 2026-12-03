@@ -1,4 +1,4 @@
-pub fn example_function() {
+fn main() {
     another_function(10, 15);
     block_expression();
 
@@ -22,6 +22,8 @@ fn block_expression() {
     };
 
     println!("The value of y is: {}", y);
+    // 블록 안의 x(5)는 블록이 끝나면 사라지고 바깥 x는 그대로 10.
+    println!("The value of x is still: {}", x);
 }
 
 fn return_ten() -> i32 {

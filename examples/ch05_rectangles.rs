@@ -1,4 +1,4 @@
-pub fn example_struct_rectangles() {
+fn main() {
     let length1 = 50;
     let width1 = 30;
 
@@ -15,7 +15,10 @@ pub fn example_struct_rectangles() {
     );
 
     // 위 코드를 구조체를 이용하는 코드로 리팩터링.
-    let rect2 = Rectangle { length: 50, width: 30 };
+    let rect2 = Rectangle {
+        length: 50,
+        width: 30,
+    };
     println!(
         "The area of the rectangle is {} square pixels.",
         calculate_area_by_struct(&rect2)
