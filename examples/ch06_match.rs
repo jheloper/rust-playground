@@ -1,4 +1,4 @@
-pub fn example_match() {
+fn main() {
     let penny = Coin::Penny;
     let nickel = Coin::Nickel;
     let dime = Coin::Dime;
@@ -46,6 +46,7 @@ pub fn example_match() {
 }
 
 #[derive(Debug)] // So we can inspect the state in a minute
+#[allow(dead_code)] // 예제에서는 일부 주(state)만 사용
 enum UsState {
     Alabama,
     Alaska,
@@ -75,9 +76,27 @@ fn value_in_cents(coin: Coin) -> u32 {
     }
 }
 
+#[allow(clippy::manual_map)] // match 학습용. 실무에서는 x.map(|i| i + 1)
 fn plus_one(x: Option<i32>) -> Option<i32> {
     match x {
         None => None,
         Some(i) => Some(i + 1),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn plus_one_handles_some_and_none() {
+        assert_eq!(plus_one(Some(5)), Some(6));
+        assert_eq!(plus_one(None), None);
+    }
+
+    #[test]
+    fn coin_values() {
+        assert_eq!(value_in_cents(Coin::Dime), 10);
+        assert_eq!(value_in_cents(Coin::Quarter(UsState::Alaska)), 25);
     }
 }

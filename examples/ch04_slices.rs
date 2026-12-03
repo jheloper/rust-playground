@@ -1,4 +1,4 @@
-pub fn example_slices() {
+fn main() {
     let mut s1 = String::from("hello world");
     let word_index = first_word(&s1);
     println!("word index is {}", word_index);
@@ -43,7 +43,6 @@ pub fn example_slices() {
 }
 
 fn first_word(s: &String) -> usize {
-
     let bytes = s.as_bytes();
 
     for (i, &item) in bytes.iter().enumerate() {
@@ -56,7 +55,6 @@ fn first_word(s: &String) -> usize {
 }
 
 fn first_word_slices(s: &str) -> &str {
-
     let bytes = s.as_bytes();
 
     for (i, &item) in bytes.iter().enumerate() {
@@ -65,18 +63,45 @@ fn first_word_slices(s: &str) -> &str {
         }
     }
 
-    &s[..]
+    s // &s[..] 와 같음: 이미 &str 이므로 그대로 반환
 }
 
+// 두 번째 단어를 반환한다. 두 번째 단어가 없으면 빈 문자열을 반환한다.
+// (이전 구현은 첫 공백 이후의 나머지 전체를 반환했음: "a b c" -> "b c")
 fn second_word_slices(s: &str) -> &str {
-
     let bytes = s.as_bytes();
+    let mut start = None;
 
     for (i, &item) in bytes.iter().enumerate() {
         if item == b' ' {
-            return &s[i+1..s.len()];
+            match start {
+                None => start = Some(i + 1),
+                Some(st) => return &s[st..i],
+            }
         }
     }
 
-    &s[..]
+    match start {
+        Some(st) => &s[st..],
+        None => "",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn first_word_returns_index_and_slice() {
+        assert_eq!(first_word(&String::from("hello world")), 5);
+        assert_eq!(first_word_slices("hello world"), "hello");
+        assert_eq!(first_word_slices("hello"), "hello");
+    }
+
+    #[test]
+    fn second_word_returns_only_the_second_word() {
+        assert_eq!(second_word_slices("hello world"), "world");
+        assert_eq!(second_word_slices("a b c"), "b");
+        assert_eq!(second_word_slices("hello"), "");
+    }
 }

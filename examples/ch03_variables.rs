@@ -1,4 +1,4 @@
-pub fn example_variable_and_mutability() {
+fn main() {
     // mutable variable
     let mut x = 5;
     println!("The value of x is: {}", x);

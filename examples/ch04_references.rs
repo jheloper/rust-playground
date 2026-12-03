@@ -1,4 +1,4 @@
-pub fn example_reference() {
+fn main() {
     // 참조자 예제 코드.
 
     let s1 = String::from("hello");
@@ -32,6 +32,7 @@ pub fn example_reference() {
     println!("The r4 value is '{}'", r4);
 
     // 아래와 같이 불변 참조자를 가지고 있는 경우 새로운 가변 참조자를 가질 수 없다.
+    #[allow(unused_mut)] // 아래 r7 주석을 풀어 에러를 재현할 때 mut가 필요
     let mut s6 = String::from("hello");
     let r5 = &s6;
     let r6 = &s6;
@@ -43,14 +44,17 @@ pub fn example_reference() {
     // 댕글링 참조자 예제.
     // let reference_to_nothing = dangle();
     let reference_to_nothing = no_dangle();
+    println!("no dangle value is '{}'", reference_to_nothing);
 }
 
+#[allow(clippy::ptr_arg)] // &str 로 받는 더 나은 방법은 ch04_slices 에서 다룸
 fn calculate_length(s: &String) -> usize {
     // 인자로 &String을 선언하며 스트링 참조자를 받으므로 s는 소유권을 가지지 않음. 이것을 '빌림'이라고 표현.
     s.len()
 }
 
 fn change(some_string: &String) {
+    println!("{}", some_string);
     // 아래처럼 참조자의 값을 변경할 수 없다.
     // some_string.push_str(", world!");
 }
@@ -65,6 +69,7 @@ fn change_mutable(some_string: &mut String) {
 //     &s
 // }
 
+#[allow(clippy::let_and_return)] // 지역 변수의 소유권을 반환하는 모습을 보여 주기 위함
 fn no_dangle() -> String {
     let s = String::from("hello");
     s
